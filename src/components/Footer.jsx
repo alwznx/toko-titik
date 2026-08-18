@@ -13,6 +13,13 @@ export function Footer({ onOpenAdmin, storeSettings = {} }) {
     }
   }
 
+  let mapsUrl = '#';
+  if (storeAddress && typeof storeAddress === 'string') {
+    if (storeAddress.trim().length > 0) {
+      mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(storeAddress)}`;
+    }
+  }
+
   let operationalHours = STORE_INFO.hours || 'Buka Setiap Hari: 06.30 - 21.00 WIB';
   if (storeSettings.operational_hours && typeof storeSettings.operational_hours === 'string') {
     if (storeSettings.operational_hours.trim().length > 0) {
@@ -81,13 +88,20 @@ export function Footer({ onOpenAdmin, storeSettings = {} }) {
                 <div className="border border-black bg-[#00F0FF] p-1 shrink-0 mt-0.5">
                   <MapPin className="h-3.5 w-3.5 text-black stroke-[2.5]" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="font-mono text-[10px] font-black uppercase text-stone-500 block">
                     ALAMAT LENGKAP:
                   </span>
-                  <span className="font-sans text-xs font-bold text-black leading-snug">
-                    {storeAddress}
-                  </span>
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 font-sans text-xs font-bold text-black hover:text-[#FF5C00] hover:underline cursor-pointer transition-all leading-snug break-words"
+                    title="Buka lokasi di Google Maps"
+                  >
+                    <span>{storeAddress}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0 stroke-[2.5] text-black group-hover:text-[#FF5C00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
                 </div>
               </div>
             </div>
