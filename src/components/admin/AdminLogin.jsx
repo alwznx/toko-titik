@@ -1,12 +1,31 @@
 import React, { useState } from 'react';
-import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
+import {
+  Lock,
+  Mail,
+  ArrowRight,
+  ShieldCheck,
+  AlertCircle,
+  ArrowLeft,
+  Loader2,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 export function AdminLogin({ onLoginSuccess, onBackToStore }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  const handleTogglePassword = () => {
+    if (showPassword === true) {
+      setShowPassword(false);
+    } else {
+      setShowPassword(true);
+    }
+  };
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -133,16 +152,28 @@ export function AdminLogin({ onLoginSuccess, onBackToStore }) {
                 <label className="block font-mono text-[11px] font-black uppercase text-black mb-1">
                   Password
                 </label>
-                <div className="relative">
+                <div className="relative flex items-center">
                   <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-black" />
                   <input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full border-2 border-black bg-[#FFFDF5] py-2.5 pl-9 pr-3 text-xs font-bold text-black placeholder-stone-400 shadow-[2px_2px_0px_#000000] focus:bg-white focus:shadow-[4px_4px_0px_#FFE600] focus:outline-none transition-all"
+                    className="w-full border-2 border-black bg-[#FFFDF5] py-2.5 pl-9 pr-11 text-xs font-bold text-black placeholder-stone-400 shadow-[2px_2px_0px_#000000] focus:bg-white focus:shadow-[4px_4px_0px_#FFE600] focus:outline-none transition-all"
                   />
+                  <button
+                    type="button"
+                    onClick={handleTogglePassword}
+                    aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
+                    className="absolute right-2 border-2 border-black bg-white p-1 text-black shadow-[2px_2px_0px_#000000] hover:bg-[#FFE600] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-3.5 w-3.5 stroke-[2.5]" />
+                    ) : (
+                      <Eye className="h-3.5 w-3.5 stroke-[2.5]" />
+                    )}
+                  </button>
                 </div>
               </div>
 
