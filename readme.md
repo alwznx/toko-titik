@@ -1,10 +1,3 @@
-Tentu, ini adalah draf `README.md` yang disusun secara profesional dan komprehensif. Draf ini menonjolkan fitur-fitur yang sudah kita bangun, gaya desain **Riddle UI** yang unik, dan arsitektur *coding* murni `if-else` tanpa *loop* yang menjadi nilai jual teknis (*technical highlight*) luar biasa untuk portofolio Anda.
-
-Anda bisa langsung menyalin kode di bawah ini dan menyimpannya sebagai `README.md` di repositori GitHub Anda:
-
----
-
-```markdown
 # 🛒 Toko Titik - Katalog & Pemesanan Sembako Digital
 
 Toko Titik adalah website toko sembako dan kebutuhan rumah tangga yang dirancang untuk memudahkan pelanggan mencari produk dan melakukan pemesanan secara online. Website ini difungsikan sebagai katalog interaktif dan sistem pemesanan digital yang mengarahkan proses *checkout* secara otomatis ke WhatsApp pengelola toko, tanpa memerlukan sistem *login* atau *payment gateway* yang rumit bagi pelanggan.
