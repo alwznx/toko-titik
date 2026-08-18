@@ -29,3 +29,6 @@ dist-ssr
 .env.production
 .env.development
 pw.txt
+
+.agents
+.agents/
