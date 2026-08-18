@@ -29,3 +29,7 @@ dist-ssr
 .env.production
 .env.development
 pw.txt
+
+# AI Tools & Agents
+.agents
+.agents/
